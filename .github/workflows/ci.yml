@@ -1,14 +1,21 @@
 name: CI
+
 on:
   push:
+    branches: [ "main" ]
   pull_request:
+    branches: [ "main" ]
+  workflow_dispatch:
+
 jobs:
-  check-files:
+  build:
     runs-on: ubuntu-latest
     steps:
-      - uses: actions/checkout@v5
-      - name: Check README.md and index.html
+      - name: Checkout repository
+        uses: actions/checkout@v4
+
+      - name: Verify HTML and CSS files
         run: |
-          test -f README.md
+          ls -la
           test -f index.html
-          echo "Required files found"
+          test -f style.css
